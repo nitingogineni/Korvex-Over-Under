@@ -19,7 +19,7 @@ Drive chassis (
 
   // Right Chassis Ports (negative port will reverse it!)
   //   the first port is the sensored port (when trackers are not used!)
-  ,{10, 9, 20}	
+  ,{10, -9, 20}	
 
   // IMU Port
   ,8
@@ -415,7 +415,6 @@ pros::Task SORTING_TASK(sorting_task);
 bool clamp1 = false;
 bool clamp2 = false;
 bool clamp3 = false;
-bool clamp4 = false;
 
 void opcontrol() {
   // This is preference to what you like to drive on.
@@ -425,8 +424,8 @@ void opcontrol() {
   pros::Rotation rotation_sensor(10);
   pros::IMU imu(8);
   pros::ADIDigitalOut middlegoal('H', false);
-  pros::ADIDigitalOut wing('G', false);
-  pros::ADIDigitalOut scraper('A', false);
+  pros::ADIDigitalOut wing1('G', false);
+  pros::ADIDigitalOut scraper('F', false);
   pros::Motor intake1(3);
   pros::Motor intake2(14);
   pros::Controller master(pros::E_CONTROLLER_MASTER);
@@ -471,7 +470,7 @@ void opcontrol() {
 
 
      
-	if(master.get_digital_new_press(DIGITAL_X)){
+	if(master.get_digital_new_press(DIGITAL_A)){
       if(clamp1 == false) {
           middlegoal.set_value(true);
 		  clamp1 = true;
@@ -483,17 +482,17 @@ void opcontrol() {
 	}
 
 
-	if(master.get_digital_new_press(DIGITAL_UP)) {
-		if(clamp2 == false) {
-			wing.set_value(true);
+	if(master.get_digital_new_press(DIGITAL_B)) {
+		  if(clamp2 == false) {
+			wing1.set_value(true);
 			clamp2 = true;
 		} 
 		else if(clamp2 == true) {
-			wing.set_value(false);
+			wing1.set_value(false);
 			clamp2 = false;
 		}
   }
-  	if(master.get_digital_new_press(DIGITAL_UP)) {
+  	if(master.get_digital_new_press(DIGITAL_DOWN)) {
 		if(clamp3 == false) {
 			scraper.set_value(true);
 			clamp3 = true;
